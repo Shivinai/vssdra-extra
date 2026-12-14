@@ -3,7 +3,7 @@
     "design_info": {
       "boundary_crc": "0xBCE1EEF773EE0035",
       "device": "xc7z010clg400-1",
-      "gen_directory": "../../../../VSsDRALab2.gen/sources_1/bd/dtfm_reciever",
+      "gen_directory": "../../Projects/dtmf_rx/dtmf_rx.gen/sources_1/bd/dtfm_reciever",
       "name": "dtfm_reciever",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",

@@ -3,7 +3,7 @@
     "design_info": {
       "boundary_crc": "0xAFA0B5D65B134A42",
       "device": "xc7z010clg400-1",
-      "gen_directory": "../../../../VSsDRALab2.gen/sources_1/bd/dtmf_transmitter",
+      "gen_directory": "../../Projects/dtmf_tx/dtmf_tx.gen/sources_1/bd/dtmf_transmitter",
       "name": "dtmf_transmitter",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
