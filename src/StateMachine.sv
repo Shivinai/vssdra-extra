@@ -3,6 +3,7 @@
 module StateMachine (
     input  logic        clk,
     input  logic        reset,
+    input  logic        start,      // новый входной отсчёт готов
     input  logic signed [34:0] da_result,
     input  logic signed [15:0] lut_first,
 
@@ -31,7 +32,7 @@ module StateMachine (
             acc   <= 35'sd0;
         end else begin
             case (state)
-                IDLE:       state <= LOAD;
+                IDLE:       if (start) state <= LOAD;
                 LOAD:       state <= PROCESS_HI;
                 
                 PROCESS_HI: begin
@@ -44,7 +45,7 @@ module StateMachine (
                     state <= OUTPUT;
                 end
 
-                OUTPUT:     state <= LOAD;
+                OUTPUT:     state <= IDLE;
 
                 default:    state <= IDLE;
             endcase

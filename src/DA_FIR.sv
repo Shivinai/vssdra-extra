@@ -3,11 +3,13 @@
 module DA_FIR (
     input  logic clk,
     input  logic reset,
+    input  logic start,
     input  logic [15:0] data_in,
     input  logic [15:0] lut [0:15],
 
     output logic signed [34:0] sample_result,
-    output logic sample_valid
+    output logic sample_valid,
+    output logic [15:0] data_out    // конец линии задержки, вход следующей секции
 );
 
     logic [15:0] taps [0:4];
@@ -21,6 +23,8 @@ module DA_FIR (
 
     logic signed [34:0] da_result;
 
+    assign data_out = taps[4];
+
     fir u_fir (
         .clk     (clk),
         .reset   (reset),
@@ -32,6 +36,7 @@ module DA_FIR (
     StateMachine u_state_machine (
     .clk           (clk),
     .reset         (reset),
+    .start         (start),
     .da_result     (da_result),
     .lut_first     ($signed(lut[0])),
     .fir_we        (fir_we),
