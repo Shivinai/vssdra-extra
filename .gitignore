@@ -25,7 +25,6 @@ bin/
 Projects/
 SimulationLib/
 
-# сгенерированное Vivado рядом с BD (хранить только .bd и ui/)
 BD/*/*
 !BD/*/*.bd
 !BD/*/ui/
