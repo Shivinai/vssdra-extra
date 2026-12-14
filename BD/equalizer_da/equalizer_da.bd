@@ -2340,8 +2340,8 @@
       "axi_smc": {
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
         "ip_revision": "29",
-        "xci_name": "equalizer_da_axi_smc_1",
-        "xci_path": "ip/equalizer_da_axi_smc_1/equalizer_da_axi_smc_1.xci",
+        "xci_name": "equalizer_da_axi_smc_0",
+        "xci_path": "ip/equalizer_da_axi_smc_0/equalizer_da_axi_smc_0.xci",
         "inst_hier_path": "axi_smc",
         "has_run_ip_tcl": "true",
         "parameters": {
