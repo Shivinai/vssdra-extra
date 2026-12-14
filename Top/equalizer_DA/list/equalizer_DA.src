@@ -5,3 +5,10 @@ src/equ.sv
 src/fir.sv
 src/rams_sp_rom_1.sv
 src/register.sv
+src/up_axi.v
+src/equ_up_wrapper.v
+src/mono_to_i2s.v
+src/i2s_to_mono.v
+src/equ_axis.sv
+BD/equalizer_da/equalizer_da.bd
+src/wrappers/equalizer_da_wrapper.vhd top=equalizer_da_wrapper
