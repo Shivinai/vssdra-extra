@@ -1,19 +1,9 @@
 `timescale 1ns / 1ps
 
-// Регистры (байтовые смещения):
-//  0x000 VERSION (R)     0x004 ID (R)          0x008 MAGIC (R) "EQLZ"
-//  0x00C CTRL: [0] enable, [1] bypass
-//  0x010 GAIN_LOW Q2.14  0x014 GAIN_HIGH Q2.14
-//  0x018 COMMIT: запись применяет LUT и усиления; чтение: [0] ещё не применено
-//  0x01C TAPS (R)        0x020 SAMPLE_CNT (R)
-//  0x100.. LUT_LOW  [16 слов на секцию]
-//  0x200.. LUT_HIGH [16 слов на секцию]
 module eq_up_wrapper #(
     parameter integer ID = 0,
-    // Длина фильтра: 5 * SECTIONS отводов, допустимо 1..4.
-    // Меняется здесь или в настройках модуля на block design.
-    parameter integer SECTIONS = 1      // 5 отводов
- // parameter integer SECTIONS = 4      // 20 отводов
+
+    parameter integer SECTIONS = 1
 )(
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF s_axi:s_axis:m_axis, ASSOCIATED_RESET s_axi_aresetn" *)
@@ -75,7 +65,6 @@ module eq_up_wrapper #(
     reg [15:0] r_gain_high = 16'd16384;
     reg [31:0] r_count = 0;
 
-    // теневые регистры пишет процессор, активные читает фильтр
     reg [LUT_WORDS*16-1:0] shadow_low = 0;
     reg [LUT_WORDS*16-1:0] shadow_high = 0;
     reg [LUT_WORDS*16-1:0] act_low = 0;
@@ -137,7 +126,6 @@ module eq_up_wrapper #(
         end else begin
             up_wack <= up_wreq_s;
 
-            // коэффициенты меняются только между отсчётами
             if (r_pending && !core_busy) begin
                 act_low <= shadow_low;
                 act_high <= shadow_high;

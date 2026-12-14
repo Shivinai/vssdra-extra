@@ -1,6 +1,5 @@
 `timescale 1ns / 1ps
 
-// Моно 16 бит -> кадры I2S Transmitter. Один и тот же отсчёт идёт в оба канала.
 module mono_to_i2s (
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF s_axis:m_axis, ASSOCIATED_RESET aresetn" *)
@@ -19,9 +18,9 @@ module mono_to_i2s (
 );
     reg channel;
     reg [7:0] frame;
-    reg [15:0] next_sample;   // принят, ждёт своего кадра
+    reg [15:0] next_sample;
     reg next_full;
-    reg [15:0] sample;        // текущий кадр, общий для L и R
+    reg [15:0] sample;
 
     wire [3:0] pre = channel ? 4'b0011 : ((frame == 8'd0) ? 4'b0001 : 4'b0010);
 
@@ -42,6 +41,7 @@ module mono_to_i2s (
                 next_sample <= s_axis_tdata;
                 next_full <= 1'b1;
             end
+            
             if (m_axis_tvalid && m_axis_tready) begin
                 channel <= ~channel;
                 if (channel) begin
@@ -54,4 +54,5 @@ module mono_to_i2s (
             end
         end
     end
+    
 endmodule
