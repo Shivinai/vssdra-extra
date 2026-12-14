@@ -1,1 +1,7 @@
-lists/common.src
+src/DA_FIR.sv
+src/StateMachine.sv
+src/da_processor.sv
+src/equ.sv
+src/fir.sv
+src/rams_sp_rom_1.sv
+src/register.sv
