@@ -1,0 +1,8 @@
+set_property -dict {PACKAGE_PIN R17 IOSTANDARD LVCMOS33} [get_ports mclk_out]
+set_property -dict {PACKAGE_PIN R19 IOSTANDARD LVCMOS33} [get_ports sclk_out_0]
+set_property -dict {PACKAGE_PIN T19 IOSTANDARD LVCMOS33} [get_ports {lrclk_out_0[0]}]
+set_property -dict {PACKAGE_PIN Y18 IOSTANDARD LVCMOS33} [get_ports {lrclk_out_0[1]}]
+set_property -dict {PACKAGE_PIN R16 IOSTANDARD LVCMOS33} [get_ports sdata_0_in]
+set_property -dict {PACKAGE_PIN P18 IOSTANDARD LVCMOS33} [get_ports {mute_0[0]}]
+set_property -dict {PACKAGE_PIN N17 IOSTANDARD LVCMOS33} [get_ports IIC_0_sda_io]
+set_property -dict {PACKAGE_PIN N18 IOSTANDARD LVCMOS33} [get_ports IIC_0_scl_io]

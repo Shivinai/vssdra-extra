@@ -20,3 +20,7 @@ __pycache__/
 *.dcp
 *.bit
 *.hwdef
+
+bin/
+Projects/
+SimulationLib/

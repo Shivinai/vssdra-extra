@@ -1,0 +1,14 @@
+src/up_axi.v
+src/mono_to_i2s.v
+src/goertzel_up_wrapper.v
+src/dmtf_up_wrapper.v
+src/sinegen_up_wrapper.v
+src/goertzel_filter.sv
+src/imports/Lab1/register.sv
+src/imports/Lab1/summator.sv
+src/imports/Lab1/multiplier.sv
+src/imports/Lab1/multiplier_control.sv
+src/imports/Lab1/mac.sv
+src/imports/Lab1/control.sv
+src/imports/Lab2/sine_generator.sv
+src/imports/Lab2/sine_generator_control.sv

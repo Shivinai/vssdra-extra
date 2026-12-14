@@ -1,0 +1,3 @@
+lists/common.src
+BD/dtfm_reciever/dtfm_reciever.bd
+src/wrappers/dtfm_reciever_wrapper.v top=dtfm_reciever_wrapper
