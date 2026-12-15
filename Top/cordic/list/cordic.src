@@ -1,0 +1,7 @@
+src/cordic_axis.sv
+src/cordic_axis_wrapper.v
+src/cordic_control.sv
+src/cordic_register.sv
+src/cordic_rotator.sv
+src/cordic_scaler.sv
+src/cordic.sv top=cordic
