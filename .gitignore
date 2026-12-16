@@ -31,3 +31,4 @@ BD/*/*
 BD/*/ip/
 BD/*/ipshared/
 BD/*/*.bda
+.vscode
