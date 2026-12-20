@@ -5,8 +5,9 @@ module cordic_scaler #(
     parameter int INT_WIDTH = 19,
     parameter int GUARD = 3
 ) (
+    input logic POLAR,
     input logic signed [INT_WIDTH-1:0] DIN,
-    output logic signed [WIDTH-1:0] DOUT
+    output logic signed [15:0] DOUT
 );
     localparam int FRAC = 13;
     localparam int FULL_WIDTH = INT_WIDTH + FRAC;
@@ -29,6 +30,16 @@ module cordic_scaler #(
     assign ROUNDED = PRODUCT + HALF;
     assign SHIFTED = ROUNDED >>> SHIFT;
 
-    assign DOUT = (SHIFTED > MAX_V) ? MAX_V[WIDTH-1:0] : (SHIFTED < MIN_V) ? MIN_V[WIDTH-1:0] : SHIFTED[WIDTH-1:0];
+    always_comb begin
+        if (POLAR) begin
+            DOUT = SHIFTED[15:0];
+        end else if (SHIFTED > MAX_V) begin
+            DOUT = MAX_V[15:0];
+        end else if (SHIFTED < MIN_V) begin
+            DOUT = MIN_V[15:0];
+        end else begin
+            DOUT = SHIFTED[15:0];
+        end
+    end
 
 endmodule

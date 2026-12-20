@@ -23,8 +23,8 @@ module cordic_axis #(
     logic OUT_FREE;
     logic LAST_REG;
 
-    logic signed [WIDTH-1:0] DOUT_X;
-    logic signed [WIDTH-1:0] DOUT_Y;
+    logic signed [15:0] DOUT_X;
+    logic signed [15:0] DOUT_Y;
 
     assign RESET = !ARESETN;
     assign OUT_FREE = !M_AXIS_TVALID || M_AXIS_TREADY;
@@ -37,6 +37,7 @@ module cordic_axis #(
         .CLK (ACLK),
         .RESET (RESET),
         .START (START),
+        .MODE (S_AXIS_TDATA[31:30]),
         .DIN_X (S_AXIS_TDATA[WIDTH-1:0]),
         .DIN_Y (S_AXIS_TDATA[16 +: WIDTH]),
         .READY (CORE_READY),
@@ -66,6 +67,6 @@ module cordic_axis #(
         end
     end
 
-    assign M_AXIS_TDATA = {16'(DOUT_Y), 16'(DOUT_X)};
+    assign M_AXIS_TDATA = {DOUT_Y, DOUT_X};
 
 endmodule
